@@ -3,83 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ArtSci: coming soon</title>
+  <title>ArtSci: Centre for Arts &amp; Sciences</title>
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: clamp(1.5rem, 5vw, 4rem);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem;
       background: #2d1b2e;
       color: #fff9ea;
       font-family: system-ui, sans-serif;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
-    h1 {
-      color: #f0b445;
-      font: 400 clamp(3rem, 9vw, 7rem)/1 "Iowan Old Style", Palatino, Georgia, serif;
-      margin: 1rem 0;
-    }
-
-    .slides {
-      position: relative;
-      max-width: 60rem;
-      aspect-ratio: 3 / 2;
-      margin-top: 1rem;
-    }
-
+    /* Full-screen slideshow behind the text */
+    .slides { position: fixed; inset: 0; z-index: -2; }
     .slide {
       position: absolute;
-      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: grid;
-      place-content: center;
-      background: #2f4a35;
       opacity: 0;
-      animation: fade 18s infinite;  /* 3 photos x 6 seconds */
+      animation: fade 18s infinite;
     }
-
-    .slide:nth-child(1) { opacity: 1; animation-delay: 0s; }
-    .slide:nth-child(2) { animation-delay: -12s; }
-    .slide:nth-child(3) { animation-delay: -6s; }
+    .slide:nth-child(1) { background: #2f4a35; opacity: 1; }
+    .slide:nth-child(2) { background: #8e2840; animation-delay: -12s; }
+    .slide:nth-child(3) { background: #4a3550; animation-delay: -6s; }
 
     @keyframes fade {
-      0%, 28%    { opacity: 1; }
+      0%, 28%     { opacity: 1; }
       33.33%, 95% { opacity: 0; }
-      100%       { opacity: 1; }
+      100%        { opacity: 1; }
     }
 
-    #pause:checked ~ .slides .slide { animation-play-state: paused; }
+    /* Dark layer so text stays readable on any photo */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(20, 10, 22, 0.62);
+    }
 
-    input:focus-visible { outline: 3px solid #f0b445; outline-offset: 3px; }
+    main { margin: auto; padding-block: 2rem; }
 
-    /* For visitors who turn motion off: show the first photo only */
+    h1 {
+      max-width: 14ch;
+      margin: 0.5rem auto 1.5rem;
+      font: 400 clamp(2.75rem, 8vw, 6.5rem)/1.05 "Iowan Old Style", Palatino, Georgia, serif;
+    }
+
+    #countdown {
+      font-size: clamp(1.25rem, 4vw, 2rem);
+      color: #f0b445;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .support { font-size: 0.9rem; }
+    footer { font-size: 0.85rem; }
+    a { color: inherit; }
+    a:focus-visible, input:focus-visible { outline: 3px solid #f0b445; outline-offset: 3px; }
+
+    body:has(#pause:checked) .slide { animation-play-state: paused; }
+
     @media (prefers-reduced-motion: reduce) {
       .slide { animation: none; }
-      #pause, label { display: none; }
+      .pause { display: none; }
     }
   </style>
 </head>
 <body>
+  <!-- PHOTOS: replace each div with
+       <img class="slide" src="images/slide-1.jpg" alt="Describe the photo">
+  -->
+  <div class="slides">
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+  </div>
+
   <main>
     <p>ArtSci</p>
-    <h1>Coming soon</h1>
-    <p>[One sentence on what ArtSci is.]</p>
-
-    <input type="checkbox" id="pause">
-    <label for="pause">Pause slideshow</label>
-
-    <div class="slides">
-      <!-- Replace each line with:
-           <img class="slide" src="images/slide-1.jpg" alt="Describe the photo">
-      -->
-      <div class="slide">Photo 1</div>
-      <div class="slide">Photo 2</div>
-      <div class="slide">Photo 3</div>
-    </div>
+    <h1>Centre for Arts &amp; Sciences</h1>
+    <p>Launching 22 April 2027</p>
+    <p id="countdown">Coming soon</p>
+    <p class="support">Supported by Health Action &amp; Learning Foundation</p>
   </main>
+
+  <footer>
+    <label class="pause"><input type="checkbox" id="pause"> Pause slideshow</label>
+    <p>Design by <a href="https://pracheta.me">Pracheta Ahana Alam</a></p>
+  </footer>
+
+  <script>
+    // Launch moment: midnight in Dhaka (UTC+6). Change the date here.
+    const launch = new Date("2027-04-22T00:00:00+06:00");
+    const box = document.getElementById("countdown");
+
+    function update() {
+      const left = launch - new Date();
+      if (left <= 0) {
+        box.textContent = "We are open";
+        return;
+      }
+      const days = Math.floor(left / 86400000);
+      const hours = Math.floor(left / 3600000) % 24;
+      const minutes = Math.floor(left / 60000) % 60;
+      const seconds = Math.floor(left / 1000) % 60;
+      box.textContent = `${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds`;
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
 </body>
 </html>
