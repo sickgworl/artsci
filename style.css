@@ -1,0 +1,198 @@
+/* ===== Change the look here ===== */
+:root {
+  --color-paper: #fff9ea;
+  --color-ink: #2d1b2e;
+  --color-accent: #8e2840;
+  --color-leaf: #2f4a35;
+  --color-marigold: #f0b445;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --size-hero: clamp(2.75rem, 9vw, 7rem);
+  --size-h2: clamp(2rem, 5vw, 3.5rem);
+  --size-h3: clamp(1.5rem, 3vw, 2.25rem);
+  --size-intro: clamp(1.15rem, 2vw, 1.4rem);
+  --size-body: 1.0625rem;
+
+  --space-small: 1rem;
+  --space-medium: 2rem;
+  --space-large: clamp(4rem, 10vw, 8rem);
+}
+
+/* ===== Basics ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, .wordmark {
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+h1, h2, h3, p { margin: 0 0 var(--space-small); }
+h2 { font-size: var(--size-h2); font-weight: 400; }
+h3 { font-size: var(--size-h3); font-weight: 400; }
+p { max-width: 65ch; }
+a { color: inherit; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 3px; }
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip-link:focus {
+  left: var(--space-small);
+  top: var(--space-small);
+  padding: 0.5rem 1rem;
+  background: var(--color-paper);
+}
+
+/* ===== Header ===== */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-small);
+  padding-block: var(--space-small);
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.wordmark {
+  font-size: 2rem;
+  font-style: italic;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  gap: var(--space-medium);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ===== Hero ===== */
+.hero { padding-block: var(--space-large); }
+
+h1 {
+  max-width: 13ch;
+  margin-bottom: var(--space-medium);
+  font-size: var(--size-hero);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.intro { font-size: var(--size-intro); }
+
+.button {
+  display: inline-block;
+  margin-top: var(--space-small);
+  padding: 0.85rem 1.4rem;
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* ===== Selected Work ===== */
+.section { padding-block: var(--space-large); }
+
+.feature {
+  margin-top: var(--space-medium);
+  padding-top: var(--space-medium);
+  border-top: 6px solid var(--color-accent);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;          /* phones */
+  gap: var(--space-small);
+  margin: var(--space-medium) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery img,
+.placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;                 /* photo shape */
+  object-fit: cover;                   /* crops without stretching */
+}
+
+.placeholder {
+  display: grid;
+  place-content: center;
+  padding: var(--space-small);
+  border: 1px dashed var(--color-leaf);
+  color: var(--color-leaf);
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-small);
+  margin-top: var(--space-large);
+}
+
+.card {
+  display: flex;
+  align-items: flex-end;
+  min-height: 14rem;
+  padding: var(--space-medium);
+}
+
+.card h3 { margin: 0; }
+.card-leaf { background: var(--color-leaf); color: var(--color-paper); }
+.card-marigold { background: var(--color-marigold); color: var(--color-ink); }
+
+/* ===== About, Contact, footer ===== */
+.split { border-top: 1px solid var(--color-ink); }
+
+.contact {
+  padding-block: var(--space-large);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.contact .split { border: 0; }
+
+footer { padding-block: var(--space-medium); }
+
+/* ===== Tablets ===== */
+@media (min-width: 600px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===== Desktop ===== */
+@media (min-width: 960px) {
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-medium);
+  }
+
+  .section.split { padding-top: var(--space-medium); }
+}
